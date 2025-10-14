@@ -55,7 +55,8 @@ apply(plugin = "java")
 
 allprojects {
     group = "org.opencrx"
-    version = "6.0.3"
+//    version = "6.0.3"
+    version = "6.0.3-kcx"
     var env = Properties()
     env.load(FileInputStream(File(project.getRootDir(), "build.properties")))
     val targetPlatform = JavaVersion.valueOf(env.getProperty("target.platform"))    

@@ -241,10 +241,13 @@ publishing {
     }
 }
 
-signing {
-    sign(publishing.publications["opencrxBuildSrc"])
-    sign(publishing.publications["opencrxCore"])
-    sign(publishing.publications["opencrxCoreModels"])
-    sign(publishing.publications["opencrxCoreConfig"])
-    sign(publishing.publications["opencrxClient"])
+// KEECRX: Only sign if GPG signing is configured (not needed for local development)
+if (project.hasProperty("signing.keyId")) {
+    signing {
+        sign(publishing.publications["opencrxBuildSrc"])
+        sign(publishing.publications["opencrxCore"])
+        sign(publishing.publications["opencrxCoreModels"])
+        sign(publishing.publications["opencrxCoreConfig"])
+        sign(publishing.publications["opencrxClient"])
+    }
 }
