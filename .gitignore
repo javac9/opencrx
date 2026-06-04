@@ -1,3 +1,7 @@
 /distribution
 .gradle/
+.idea
 build/
+
+.claude
+.output
